@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="iOSアプリ「断捨離判定タイマー」のサポートページとプライバシーポリシー。" />
+<meta name="robots" content="index, follow" />
+<title>断捨離判定タイマー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"
+/>
+
+<style>
+  :root {
+    --ground: #f2ede4;
+    --surface: #ffffff;
+    --ink: #322d26;
+    --ink-soft: #635c51;
+    --rule: #e0d9cc;
+    --accent: #4f6e5b;
+    --accent-ink: #ffffff;
+    --accent-soft: #e7eee9;
+
+    --font-head: "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont,
+      "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+      "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #1a1814;
+      --surface: #232019;
+      --ink: #ece5d8;
+      --ink-soft: #a79e8e;
+      --rule: #37312a;
+      --accent: #8fb39b;
+      --accent-ink: #16201a;
+      --accent-soft: #26302a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #1a1814;
+    --surface: #232019;
+    --ink: #ece5d8;
+    --ink-soft: #a79e8e;
+    --rule: #37312a;
+    --accent: #8fb39b;
+    --accent-ink: #16201a;
+    --accent-soft: #26302a;
+  }
+
+  :root[data-theme="light"] {
+    --ground: #f2ede4;
+    --surface: #ffffff;
+    --ink: #322d26;
+    --ink-soft: #635c51;
+    --rule: #e0d9cc;
+    --accent: #4f6e5b;
+    --accent-ink: #ffffff;
+    --accent-soft: #e7eee9;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- ヘッダー ---------- */
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .app-icon {
+    width: 76px;
+    height: 76px;
+    flex: none;
+    border-radius: 17px;
+    display: block;
+    box-shadow: 0 2px 10px rgba(40, 32, 20, 0.16);
+  }
+
+  .masthead-text {
+    min-width: 0;
+  }
+
+  .app-name {
+    font-family: var(--font-head);
+    font-size: clamp(24px, 5vw, 31px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+
+  .app-tagline {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  /* ---------- 目次 ---------- */
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 0 0;
+  }
+
+  .toc a {
+    font-family: var(--font-head);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-soft);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 6px 14px;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ---------- セクション ---------- */
+
+  section {
+    padding-top: 52px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  h2 {
+    font-family: var(--font-head);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-head);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin: 32px 0 8px;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  ul {
+    margin: 0 0 16px;
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .lead {
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .muted {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+  }
+
+  /* ---------- 情報カード ---------- */
+
+  .spec {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .spec dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(96px, 30%) 1fr;
+  }
+
+  .spec dt,
+  .spec dd {
+    margin: 0;
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .spec dt {
+    color: var(--ink-soft);
+    font-family: var(--font-head);
+    font-weight: 500;
+  }
+
+  .spec dd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .spec dl > :nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  /* ---------- FAQ ---------- */
+
+  .faq {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .faq dt {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .faq dt::before {
+    content: "Q";
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    flex: none;
+    padding-top: 2px;
+  }
+
+  .faq dd {
+    margin: 0;
+    padding-left: 25px;
+    color: var(--ink-soft);
+  }
+
+  .faq dd p {
+    margin: 0 0 10px;
+  }
+
+  .faq dd p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------- 問い合わせ ---------- */
+
+  .contact {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+  }
+
+  .contact-label {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .contact a {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  /* ---------- 区切りとフッター ---------- */
+
+  .divider {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 56px 0 0;
+  }
+
+  .updated {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  footer {
+    padding-top: 56px;
+    margin-top: 56px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  @media (max-width: 520px) {
+    .masthead {
+      gap: 16px;
+      padding-top: 40px;
+    }
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+    }
+    .spec dl {
+      grid-template-columns: 1fr;
+    }
+    .spec dt {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <svg
+      class="app-icon"
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label="断捨離判定タイマーのアイコン"
+    >
+      <rect width="120" height="120" fill="#4F6E5B" />
+      <circle cx="60" cy="60" r="40" fill="#F5F1EA" />
+      <!-- 下に溜まった砂 -->
+      <path d="M57.6 63.5 h4.8 L74 79 H46 Z" fill="#C4A060" />
+      <circle cx="60" cy="66.5" r="1.9" fill="#C4A060" />
+      <!-- ガラスの器（上下） -->
+      <path
+        d="M42 41 H78 L62.4 60 H57.6 Z"
+        fill="none"
+        stroke="#4F6E5B"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M57.6 60 H62.4 L78 79 H42 Z"
+        fill="none"
+        stroke="#4F6E5B"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+      <!-- 上下のフレーム -->
+      <rect x="38" y="38" width="44" height="6" rx="3" fill="#4F6E5B" />
+      <rect x="38" y="76" width="44" height="6" rx="3" fill="#4F6E5B" />
+    </svg>
+
+    <div class="masthead-text">
+      <h1 class="app-name">断捨離判定タイマー</h1>
+      <p class="app-tagline">
+        使用実績・将来性・思い入れ。3つの質問で、モノとの関係を整理するiPhoneアプリ。
+      </p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="ページ内目次">
+    <a href="#about">このアプリについて</a>
+    <a href="#faq">よくある質問</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="#privacy">プライバシーポリシー</a>
+  </nav>
+
+  <section id="about">
+    <p class="eyebrow">About</p>
+    <h2>このアプリについて</h2>
+    <p class="lead">
+      「1年使っていないモノは捨てましょう」と言われても、手が止まることがあります。
+      このアプリは、モノを捨てさせるためのものではありません。
+      1年間触らなかったモノについて、3つの質問を投げかけるだけです。
+    </p>
+    <p>
+      使った実績があるか、これから使う予定があるか、思い入れがあるか。
+      その組み合わせから、保留・保管継続・メモリーボックス化・手放しの4つのうち、
+      ひとつを提案します。提案はあくまで提案で、別の選択肢もすべて選べます。
+    </p>
+
+    <div class="spec">
+      <dl>
+        <dt>対応端末</dt>
+        <dd>iPhone（iOS 17 以降）</dd>
+        <dt>価格</dt>
+        <dd>無料・App内課金なし</dd>
+        <dt>通信</dt>
+        <dd>なし（アカウント登録不要）</dd>
+        <dt>バージョン</dt>
+        <dd>1.0.0</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">Support</p>
+    <h2>よくある質問</h2>
+
+    <dl class="faq">
+      <dt>通知が届きません</dt>
+      <dd>
+        <p>
+          通知は、アイテムを登録（または最後に使った日）から1年が経った日の朝9時にお送りします。
+          登録した直後には届きません。
+        </p>
+        <p>
+          通知を許可していない場合でも、ホーム画面の上部に「診断待ち」として表示されるので、
+          すべての機能をお使いいただけます。あとから許可したい場合は、
+          アプリの「設定」タブから切り替えられます。
+        </p>
+      </dd>
+
+      <dt>登録したデータはどこに保存されますか</dt>
+      <dd>
+        <p>
+          すべてお使いのiPhoneの中だけに保存されます。本アプリはインターネット通信を一切行わないため、
+          入力した内容や写真が外部に送信されることはありません。
+        </p>
+      </dd>
+
+      <dt>機種変更したらデータは引き継げますか</dt>
+      <dd>
+        <p>
+          「設定」タブの「エクスポート」から、すべてのデータを1つのファイルとして書き出せます。
+          iCloud Driveなどに保存しておき、新しい端末で「バックアップから復元」を選んでください。
+        </p>
+        <p>
+          メモリーボックスの写真は端末の写真アプリに保存されているため、
+          iCloud写真などのバックアップで引き継がれます。
+        </p>
+      </dd>
+
+      <dt>メモリーボックスの写真が表示されなくなりました</dt>
+      <dd>
+        <p>
+          写真アプリ側で元の画像を削除すると、アプリからは参照できなくなります。
+          この場合でも、思い出のメモ・日付・アイテム名はそのまま残ります。
+        </p>
+      </dd>
+
+      <dt>手放したことにしたアイテムを元に戻したい</dt>
+      <dd>
+        <p>
+          手放しを確定してから24時間以内であれば、そのアイテムの詳細画面に
+          「手放しを取り消す」ボタンが表示されます。
+        </p>
+      </dd>
+
+      <dt>もう一度診断をやり直したい</dt>
+      <dd>
+        <p>
+          アイテムの詳細画面から「いま診断してみる」を選べば、いつでも診断できます。
+          過去の診断結果は履歴として残り、同じ判断を繰り返していないか確認できます。
+        </p>
+      </dd>
+
+      <dt>アイテムを削除するとどうなりますか</dt>
+      <dd>
+        <p>
+          そのアイテムの診断履歴と思い出の記録も一緒に削除され、統計からも外れます。
+          この操作は取り消せません。
+        </p>
+      </dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>お問い合わせ</h2>
+    <p>
+      上記で解決しない場合や、不具合・ご要望がありましたら、以下までご連絡ください。
+      いただいた内容は今後の改善に活用させていただきます。
+    </p>
+    <div class="contact">
+      <span class="contact-label">メール</span>
+      <a href="mailto:eterarch.official@mail.com">eterarch.official@mail.com</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section id="privacy">
+    <p class="eyebrow">Privacy Policy</p>
+    <h2>プライバシーポリシー</h2>
+    <p class="updated">最終更新日：2026年8月20日</p>
+
+    <h3>1. 収集する情報</h3>
+    <p>
+      <strong>本アプリは、利用者の個人情報を一切収集しません。</strong>
+      インターネット通信を行わず、サーバーを持たず、アカウント登録も不要です。
+      アクセス解析ツールや広告配信サービスも組み込んでいません。
+    </p>
+
+    <h3>2. 端末内に保存される情報</h3>
+    <p>
+      以下の情報は、利用者の端末内にのみ保存されます。開発者を含む第三者が閲覧することはできません。
+    </p>
+    <ul>
+      <li>登録したアイテムの名称、カテゴリ、購入日、最終使用日</li>
+      <li>診断の回答内容と判定結果の履歴</li>
+      <li>メモリーボックスに記録した思い出のメモと日付</li>
+      <li>アイテムの登録写真（アプリ専用の保存領域）</li>
+    </ul>
+    <p>これらのデータは、本アプリをアンインストールすると端末から削除されます。</p>
+
+    <h3>3. 端末機能の利用について</h3>
+    <p>
+      本アプリは以下の端末機能へのアクセス許可を求めることがあります。
+      いずれも端末内での処理に限られ、取得した情報が外部に送信されることはありません。
+    </p>
+    <ul>
+      <li><strong>カメラ</strong>：アイテムの写真を撮影して登録するため</li>
+      <li>
+        <strong>写真（読み取り）</strong>：アイテムの写真を選択するため、および
+        メモリーボックスに記録した思い出の写真を表示するため
+      </li>
+      <li>
+        <strong>写真（保存）</strong>：メモリーボックスの思い出写真を端末の写真アプリに保存するため
+      </li>
+      <li><strong>通知</strong>：登録から1年が経過したアイテムをお知らせするため</li>
+    </ul>
+    <p>
+      いずれの許可も任意です。許可しない場合でも、本アプリの主要な機能はご利用いただけます。
+    </p>
+
+    <h3>4. データのバックアップ</h3>
+    <p>
+      本アプリの設定画面から、保存されているデータをファイルとして書き出せます。
+      書き出したファイルの保存先（iCloud Drive、その他のクラウドサービス等）は利用者が選択します。
+      ファイルの管理および保存先サービスにおける取り扱いは、利用者の責任と、
+      当該サービスのプライバシーポリシーに従います。
+    </p>
+    <p>
+      メモリーボックスの写真は端末の写真アプリに保存されるため、
+      利用者が設定している写真のバックアップ（iCloud写真等）の対象となります。
+    </p>
+
+    <h3>5. 第三者への提供</h3>
+    <p>前述のとおり、本アプリは情報を収集しないため、第三者に提供する情報はありません。</p>
+
+    <h3>6. お子様のプライバシー</h3>
+    <p>本アプリは、いかなる年齢の利用者からも個人情報を収集しません。</p>
+
+    <h3>7. 本ポリシーの変更</h3>
+    <p>本ポリシーを変更する場合は、本ページ上で更新後の内容を公開します。</p>
+
+    <h3>8. お問い合わせ</h3>
+    <p>
+      本ポリシーに関するご質問は
+      <a href="mailto:eterarch.official@mail.com">eterarch.official@mail.com</a>
+      までご連絡ください。
+    </p>
+  </section>
+
+  <footer>
+    <p class="muted">断捨離判定タイマー v1.0.0 — 開発者：Yuta Nakamaru</p>
+  </footer>
+</div>
+</body>
+</html>
